@@ -1,0 +1,360 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --border: rgba(31, 30, 29, 0.10);
+    --text: #1f1e1d;
+    --muted: #75706a;
+    --faint: #a39e97;
+    --divider: rgba(31, 30, 29, 0.07);
+    --hover: rgba(31, 30, 29, 0.04);
+    --active: rgba(201, 100, 66, 0.11);
+    --accent: #c96442;
+    --accent-soft: rgba(201, 100, 66, 0.13);
+    --tile: rgba(31, 30, 29, 0.06);
+    --kbd: rgba(31, 30, 29, 0.06);
+    --preview: #f0eee9;
+    --shadow: 0 22px 60px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.10);
+  }
+  :root[data-theme="dark"] {
+    --bg: #262624;
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #f2f0eb;
+    --muted: #a8a39b;
+    --faint: #77736c;
+    --divider: rgba(255, 255, 255, 0.07);
+    --hover: rgba(255, 255, 255, 0.04);
+    --active: rgba(217, 119, 87, 0.20);
+    --accent: #e08a6a;
+    --accent-soft: rgba(217, 119, 87, 0.18);
+    --tile: rgba(255, 255, 255, 0.07);
+    --kbd: rgba(255, 255, 255, 0.08);
+    --preview: #1c1c1b;
+    --shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.30);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: transparent;
+    font: 13px/1.35 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+    overflow: hidden;
+  }
+  body { padding: 28px; }
+  .panel {
+    display: flex;
+    height: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: pop 140ms ease-out;
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.98) translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .preview {
+    width: 272px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border-right: 1px solid var(--divider);
+  }
+  .shot {
+    height: 220px;
+    border-radius: 10px;
+    background: var(--preview);
+    display: grid;
+    place-items: center;
+    padding: 12px;
+  }
+  .shot img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 18px rgba(0, 0, 0, 0.14);
+  }
+  .meta { margin-top: 14px; display: grid; gap: 6px; }
+  .meta div { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .meta b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .actions { margin-top: auto; display: grid; gap: 6px; }
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 34px;
+    padding: 0 8px 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--divider);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .action:hover { background: var(--hover); }
+  .action svg { width: 14px; height: 14px; color: var(--muted); }
+  .action span { flex: 1; }
+  .brand {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--faint);
+    font-size: 11.5px;
+  }
+  .brand svg { width: 14px; height: 14px; color: var(--accent); }
+
+  main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    height: 54px;
+    border-bottom: 1px solid var(--divider);
+    flex: none;
+  }
+  .search svg { width: 17px; height: 17px; color: var(--faint); flex: none; }
+  .search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    caret-color: var(--accent);
+  }
+  .search input::placeholder { color: var(--faint); }
+
+  .list { flex: 1; overflow-y: auto; padding: 6px 8px 8px; scrollbar-width: none; }
+  .list::-webkit-scrollbar { display: none; }
+  .section {
+    padding: 12px 10px 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 8px;
+  }
+  .row.sel { background: var(--active); }
+  .tile {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--tile);
+    color: var(--muted);
+  }
+  .tile svg { width: 14px; height: 14px; }
+  .row[data-action="attach"] .tile { background: var(--accent-soft); color: var(--accent); }
+  .row.sel .tile { color: var(--accent); }
+  .title, .place { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .title { flex: 1; min-width: 0; font-weight: 500; font-size: 13.5px; }
+  .place { flex: 0 1 auto; max-width: 150px; color: var(--muted); font-size: 12px; }
+  .badge {
+    flex: none;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  kbd {
+    flex: none;
+    font: 500 11px -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--muted);
+    background: var(--kbd);
+    border-radius: 5px;
+    padding: 2px 6px;
+    min-width: 20px;
+    text-align: center;
+  }
+  .empty { padding: 40px 0; text-align: center; color: var(--faint); }
+
+  footer {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 40px;
+    padding: 0 16px;
+    border-top: 1px solid var(--divider);
+    color: var(--faint);
+    font-size: 11.5px;
+  }
+  footer span { display: flex; align-items: center; gap: 5px; }
+  footer kbd { font-size: 10.5px; padding: 1px 5px; min-width: 18px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <aside class="preview">
+    <div class="shot"><img id="thumb" alt=""></div>
+    <div class="meta">
+      <div>Size <b id="dims"></b></div>
+      <div>File <b id="bytes"></b></div>
+      <div>Taken <b id="time"></b></div>
+    </div>
+    <div class="actions">
+      <div class="action" data-action="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span>Copy to clipboard</span><kbd>⌘C</kbd></div>
+      <div class="action" data-action="desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="save-label">Save to Desktop</span><kbd>esc</kbd></div>
+    </div>
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>ClaudeShot</div>
+  </aside>
+  <main>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Send screenshot to…" spellcheck="false" autocomplete="off">
+    </label>
+    <div class="list" id="list"></div>
+    <footer>
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> send</span>
+      <span><kbd>⌘1–9</kbd> quick pick</span>
+    </footer>
+  </main>
+</div>
+<script>window.DATA = __DATA__;</script>
+<script>
+  const ICONS = {
+    attach: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+    new: '<path d="M12 5v14M5 12h14"/>',
+  };
+  const SECTIONS = [
+    { title: 'Claude Code sessions', actions: ['attach'] },
+    { title: 'Start a new session', actions: ['new'] },
+  ];
+
+  const D = window.DATA;
+  const input = document.getElementById('q');
+  const list = document.getElementById('list');
+  let ordered = [];
+  let rows = [];
+  let sel = 0;
+  let sent = false;
+
+  document.documentElement.dataset.theme = D.dark ? 'dark' : 'light';
+  document.getElementById('thumb').src = D.shot.thumb;
+  document.getElementById('dims').textContent = D.shot.dims;
+  document.getElementById('bytes').textContent = D.shot.bytes;
+  document.getElementById('time').textContent = D.shot.time;
+  document.getElementById('save-label').textContent = `Save to ${D.shot.saveTo}`;
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function icon(action) {
+    const tile = el('div', 'tile');
+    tile.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[action]}</svg>`;
+    return tile;
+  }
+
+  function row(choice, index) {
+    const node = el('div', 'row');
+    node.dataset.action = choice.action;
+    const place = el('span', 'place', choice.place.split('/').pop());
+    place.title = choice.place;
+    node.append(icon(choice.action), el('span', 'title', choice.title), place);
+    if (choice.current) node.append(el('span', 'badge', 'last used'));
+    if (index < 9) node.append(el('kbd', null, `⌘${index + 1}`));
+    node.addEventListener('mousemove', () => select(index, false));
+    node.addEventListener('click', () => pick(choice));
+    return node;
+  }
+
+  function matches(choice, query) {
+    return `${choice.title} ${choice.place}`.toLowerCase().includes(query);
+  }
+
+  function render() {
+    const query = input.value.trim().toLowerCase();
+    list.replaceChildren();
+    ordered = [];
+    rows = [];
+    for (const section of SECTIONS) {
+      const items = D.choices.filter(c => section.actions.includes(c.action) && matches(c, query));
+      if (!items.length) continue;
+      list.append(el('div', 'section', section.title));
+      for (const choice of items) {
+        const node = row(choice, ordered.length);
+        ordered.push(choice);
+        rows.push(node);
+        list.append(node);
+      }
+    }
+    if (!ordered.length) list.append(el('div', 'empty', query ? 'No matches' : 'No Claude Code sessions in iTerm2'));
+    select(0, true);
+  }
+
+  function select(index, scroll) {
+    if (!rows.length) return;
+    sel = (index + rows.length) % rows.length;
+    rows.forEach((node, i) => node.classList.toggle('sel', i === sel));
+    if (scroll) rows[sel].scrollIntoView({ block: 'nearest' });
+  }
+
+  function post(message) {
+    const handler = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.claudeShot;
+    if (sent) return;
+    sent = true;
+    handler ? handler.postMessage(message) : console.log('claudeShot', JSON.stringify(message));
+  }
+
+  function pick(choice) {
+    if (choice) post({ index: D.choices.indexOf(choice) });
+  }
+
+  document.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key] || (e.ctrlKey && { n: 1, p: -1 }[e.key]);
+    if (step) {
+      select(sel + step, true);
+    } else if (e.key === 'Enter') {
+      pick(ordered[sel]);
+    } else if (e.key === 'Escape') {
+      post({ action: 'desktop' });
+    } else if (e.metaKey && e.key === 'c') {
+      post({ action: 'copy' });
+    } else if (e.metaKey && /^[1-9]$/.test(e.key)) {
+      pick(ordered[Number(e.key) - 1]);
+    } else {
+      return;
+    }
+    e.preventDefault();
+  });
+  document.querySelectorAll('.action').forEach(node =>
+    node.addEventListener('click', () => post({ action: node.dataset.action })));
+  input.addEventListener('input', render);
+  window.addEventListener('focus', () => input.focus());
+
+  render();
+  input.focus();
+</script>
+</body>
+</html>
