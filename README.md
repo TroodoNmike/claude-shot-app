@@ -7,7 +7,8 @@ It uses only Apple frameworks (AppKit, WebKit, Carbon hotkeys, `libproc`) and Ap
 ## Build and install
 
 ```sh
-./build.sh --install   # builds, signs and installs ~/Applications/ClaudeShot.app, then starts it
+make install   # Xcode Command Line Tools (for swiftc) and the signing identity
+make start     # builds, signs and installs ~/Applications/ClaudeShot.app, then starts it
 ```
 
 The first build runs `signing-setup.sh`, which creates a self-signed "ClaudeShot Code Signing" identity in its own keychain (`~/Library/Keychains/claudeshot-signing.keychain-db`). Its password is stored in a file only you can read, under `~/Library/Application Support/ClaudeShot/`. A stable signature means macOS keeps ClaudeShot's permissions across rebuilds.
