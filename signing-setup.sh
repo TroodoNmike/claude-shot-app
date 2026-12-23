@@ -44,7 +44,7 @@ security set-key-partition-list -S apple-tool:,apple: -s -k "$PASSWORD" "$KEYCHA
 
 # codesign only looks for identities in keychains on the search list; keep the existing ones.
 EXISTING=()
-while IFS= read -r line; do EXISTING+=("$(echo "$line" | tr -d ' "')"); done < <(security list-keychains -d user)
+while IFS= read -r line; do EXISTING+=("$(sed -E 's/^[[:space:]]*"//; s/"[[:space:]]*$//' <<< "$line")"); done < <(security list-keychains -d user)
 security list-keychains -d user -s "${EXISTING[@]}" "$KEYCHAIN"
 
 echo "Created $NAME in $KEYCHAIN"

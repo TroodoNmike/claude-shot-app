@@ -4,6 +4,14 @@ A personal menu bar app: press ⌘⇧4, select an area, and send the screenshot 
 
 It uses only Apple frameworks (AppKit, WebKit, Carbon hotkeys, `libproc`) and Apple's Swift compiler. There are no third-party packages.
 
+ClaudeShot is an independent project and is not affiliated with or endorsed by Anthropic.
+
+## Requirements
+
+- A Mac with Apple Silicon, running macOS 13 or later
+- [iTerm2](https://iterm2.com)
+- [Claude Code](https://claude.com/claude-code), available as `claude` in your shell
+
 ## Build and install
 
 ```sh
@@ -54,3 +62,7 @@ Quit ClaudeShot first, because `open` passes arguments only when it launches the
 - `Sources/SendPanel.swift`: the floating panel (a `WKWebView` showing `Resources/panel.html`)
 - `Sources/Choices.swift`, `Processes.swift`, `ITerm.swift`: find Claude Code sessions
 - `Sources/Actions.swift`: attach, new session, copy, save
+
+## License
+
+[MIT](LICENSE)
