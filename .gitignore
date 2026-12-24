@@ -1,2 +1,18 @@
 build/
 .DS_Store
+
+# Secrets and signing files. signing-setup.sh keeps the real ones outside the repo.
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
