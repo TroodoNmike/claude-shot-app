@@ -3,6 +3,8 @@ import Carbon
 import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    private static let keyCode = kVK_ANSI_4, modifiers = cmdKey | shiftKey
+
     private var statusItem: NSStatusItem?
     private var captureItem: NSMenuItem?
     private var loginItem: NSMenuItem?
@@ -17,12 +19,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = makeStatusItem()
-        hotKey = HotKey(keyCode: kVK_ANSI_4, modifiers: cmdKey | shiftKey) { [weak self] in self?.startCapture() }
+        hotKey = HotKey(keyCode: Self.keyCode, modifiers: Self.modifiers) { [weak self] in self?.startCapture() }
         if hotKey == nil {
             captureItem?.title = "Capture Screenshot (⌘⇧4 is taken by another app)"
             NSLog("ClaudeShot: could not register Cmd+Shift+4")
         }
         openPanelFromArguments()
+        // The alert would take focus from a panel opened by --panel, which closes it.
+        if panel == nil { SystemShortcut.warnIfEnabled(keyCode: Self.keyCode, modifiers: Self.modifiers) }
     }
 
     @objc func startCapture() {
